@@ -20,9 +20,6 @@
           <h1>Edifikasa</h1>
           <span>Construção & Reformas</span>
         </div>
-        <div class="header-contact">
-          <a href="tel:+5511999999999" class="contact-link">📞 (11) 99999-9999</a>
-        </div>
         <button type="button" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false">
           <svg aria-hidden="true" role="presentation" class="mobile-menu-toggle__icon--open" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg>
           <svg aria-hidden="true" role="presentation" class="mobile-menu-toggle__icon--close" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
@@ -34,6 +31,7 @@
             <li><a href="#sobre" onclick="closeMobileMenu()">Sobre</a></li>
             <li><a href="#servicos" onclick="closeMobileMenu()">Serviços</a></li>
             <li><a href="#parceiros" onclick="closeMobileMenu()">Parceiros</a></li>
+            <li><a href="#catalogo" onclick="closeMobileMenu()">Catálogo</a></li>
             <li><a href="#depoimentos" onclick="closeMobileMenu()">Depoimentos</a></li>
             <li><a href="#contato" onclick="closeMobileMenu()">Contato</a></li>
           </ul>
@@ -251,7 +249,49 @@
         </div>
       </section>
 
-      
+      <!-- Seção Catálogo -->
+      <section id="catalogo" class="catalog">
+        <div class="container">
+          <div class="section-header">
+            <h2>Catálogo</h2>
+            <p>Seleção de serviços e soluções para seu projeto</p>
+          </div>
+          <div class="catalog-grid">
+            <article class="catalog-item">
+              <img src="img/residencia.png" alt="Construção Residencial" loading="lazy" decoding="async" />
+              <div class="catalog-info">
+                <h3>Construção Residencial</h3>
+                <p class="catalog-desc">Projetos completos, da fundação ao acabamento.</p>
+                <a href="#orcamento" class="btn btn-secondary">Solicitar Orçamento</a>
+              </div>
+            </article>
+            <article class="catalog-item">
+              <img src="img/galpao.png" alt="Construção Comercial/Industrial" loading="lazy" decoding="async" />
+              <div class="catalog-info">
+                <h3>Construção Comercial</h3>
+                <p class="catalog-desc">Lojas, clínicas e galpões com performance.</p>
+                <a href="#orcamento" class="btn btn-secondary">Solicitar Orçamento</a>
+              </div>
+            </article>
+            <article class="catalog-item">
+              <img src="img/sala.png" alt="Design de Interiores" loading="lazy" decoding="async" />
+              <div class="catalog-info">
+                <h3>Design de Interiores</h3>
+                <p class="catalog-desc">Ambientes funcionais e elegantes.</p>
+                <a href="#orcamento" class="btn btn-secondary">Solicitar Orçamento</a>
+              </div>
+            </article>
+            <article class="catalog-item">
+              <img src="img/odonto.png" alt="Reformas e Ampliações" loading="lazy" decoding="async" />
+              <div class="catalog-info">
+                <h3>Reformas e Ampliações</h3>
+                <p class="catalog-desc">Modernizações com mínimo impacto no uso.</p>
+                <a href="#orcamento" class="btn btn-secondary">Solicitar Orçamento</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <!-- Seção Depoimentos -->
       <section id="depoimentos" class="testimonials" aria-labelledby="titulo-depoimentos">

@@ -601,12 +601,39 @@ function initSlider(sliderSelector, cardSelector) {
     nextBtn.style.opacity = nextBtn.disabled ? '0.5' : '1';
   }
 
-  // Autoplay disabled - sliders are now user-controlled
-  // Removed autoplay functionality to make sliders user-controlled
+  // ===== Autoplay =====
+  let autoplayTimer = null;
+  const AUTOPLAY_MS = 4000;
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (totalPages <= 1) return; // nada a fazer
+    autoplayTimer = setInterval(() => {
+      goToNextPage();
+    }, AUTOPLAY_MS);
+  }
   
   // Ir para página específica
   function goToPage(pageIndex) {
     currentPage = Math.max(0, Math.min(pageIndex, totalPages - 1));
+    currentIndex = currentPage * visibleCards;
+    updateSlider();
+    // Reiniciar autoplay após interação
+    startAutoplay();
+  }
+
+  // Ir para a próxima página (cíclico)
+  function goToNextPage() {
+    if (totalPages <= 1) return;
+    const next = (currentPage + 1) % totalPages;
+    currentPage = next;
     currentIndex = currentPage * visibleCards;
     updateSlider();
   }
@@ -620,6 +647,8 @@ function initSlider(sliderSelector, cardSelector) {
 
   nextBtn.addEventListener('click', () => {
     goToNextPage();
+    // Reiniciar autoplay após interação
+    startAutoplay();
   });
   
   // Atualizar o slider quando a janela for redimensionada
@@ -630,9 +659,30 @@ function initSlider(sliderSelector, cardSelector) {
   // Inicializar o slider
   updateSlider();
 
+  // Iniciar autoplay
+  startAutoplay();
+
+  // Pausar autoplay durante interação do usuário
+  sliderContainer.addEventListener('mouseenter', stopAutoplay);
+  sliderContainer.addEventListener('mouseleave', startAutoplay);
+  sliderContainer.addEventListener('touchstart', stopAutoplay, { passive: true });
+  sliderContainer.addEventListener('touchend', () => setTimeout(startAutoplay, 1200), { passive: true });
+
+  // Pausar quando a aba não estiver visível
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoplay();
+    } else {
+      startAutoplay();
+    }
+  });
+  window.addEventListener('blur', stopAutoplay);
+  window.addEventListener('focus', startAutoplay);
+
   // Adicionar evento para reinicializar o slider quando as imagens carregarem
   window.addEventListener('load', () => {
     updateSlider();
+    startAutoplay();
   });
 }
 
